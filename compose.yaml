@@ -1,0 +1,30 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ledgercheck
+      MYSQL_USER: ledgercheck
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD before running compose}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - payments:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 5s
+      timeout: 4s
+      retries: 24
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      BIND_ADDRESS: 0.0.0.0
+      DB_URL: jdbc:mysql://db:3306/ledgercheck
+      DB_USER: ledgercheck
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD before running compose}
+      REVIEW_THRESHOLD: ${REVIEW_THRESHOLD:-10000.00}
+volumes:
+  payments:

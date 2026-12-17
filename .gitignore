@@ -1,0 +1,14 @@
+target/
+.idea/
+.vscode/
+*.iml
+*.log
+.env
+.env.*
+!.env.example
+data/
+*.csv
+!src/main/resources/static/samples/*.csv
+*.mv.db
+*.trace.db
+.DS_Store
