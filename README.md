@@ -1,5 +1,9 @@
 # Ledger Check · Bank transaction reconciliation
 
+[![Build and integration tests](https://github.com/mohammad-banari/bank-transaction-reconciliation/actions/workflows/verify.yml/badge.svg)](https://github.com/mohammad-banari/bank-transaction-reconciliation/actions/workflows/verify.yml)
+
+[Run the demo](#run-the-demo) · [Run with Docker and MySQL](#persistent-mysql-with-docker) · [Tests](#tests-and-scope)
+
 A Java 21 / Spring Boot application that compares an internal EUR ledger with a settlement file. Find payments missing from one source, inspect field-level differences, and flag high-value payments even when both records agree.
 
 **Local portfolio project.** All examples are fictional. Use synthetic data only. This is not a banking integration, fraud classifier or compliance system.
