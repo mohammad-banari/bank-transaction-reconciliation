@@ -78,6 +78,6 @@ Use `curl` instead of `curl.exe` on macOS/Linux. POST requires both multipart fi
 
 ## Tests and scope
 
-`mvn clean verify` runs the [JUnit / MockMvc integration tests](src/test/java/dev/banari/recon/ReconciliationApiTest.java), including malformed CSVs, rollback on a second-file conflict, replay safety, threshold equality and period totals. The [CI definition](ci/verify.yml) also runs the suite against a fresh MySQL service. Only use a fresh, disposable database for TEST_DB_URL, TEST_DB_USER and TEST_DB_PASSWORD.
+`mvn clean verify` runs the [JUnit / MockMvc integration tests](src/test/java/dev/banari/recon/ReconciliationApiTest.java), including malformed CSVs, rollback on a second-file conflict, replay safety, threshold equality and period totals. The [CI definition](.github/workflows/verify.yml) also runs the suite against a fresh MySQL service. Only use a fresh, disposable database for TEST_DB_URL, TEST_DB_USER and TEST_DB_PASSWORD.
 
 This is a single-user local demo with a shared dataset, no login and no audit trail. It loads the full book into memory per operation. Do not expose it publicly or upload real financial records. Production work would require authenticated access, authorization, managed secrets, immutable audit history, source-specific lifecycle rules, migrations and bounded server-side queries.
