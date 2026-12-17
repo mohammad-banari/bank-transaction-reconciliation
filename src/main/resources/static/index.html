@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledger Check · Reconciliation</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <strong class="brand"><svg width="29" height="29" viewBox="0 0 30 30" aria-hidden="true">
+      <rect width="30" height="30" rx="8" fill="#77e2c0"/>
+      <path d="M7 10h16M7 15h8M7 20h5M16 19l3 3 6-7" fill="none" stroke="#10383b" stroke-width="2.3"/>
+    </svg>Ledger Check</strong><span>EUR &nbsp; / &nbsp; Local demo</span>
+  </div></header>
+  <main class="wrap">
+    <div class="bar intro">
+      <div><h1>Transaction reconciliation</h1>
+      <p>Compare the internal ledger with settlement records. Use synthetic data only.</p></div>
+      <button id="demo" class="outline">Run sample files</button>
+    </div>
+    <form id="upload" class="panel">
+      <label>Internal ledger <a href="samples/ledger.csv" download>Example ↓</a>
+        <input type="file" name="ledger" accept=".csv" required>
+      </label>
+      <label>Settlement <a href="samples/settlement.csv" download>Example ↓</a>
+        <input type="file" name="settlement" accept=".csv" required>
+      </label>
+      <button id="submit">Import &amp; compare</button>
+    </form>
+    <p id="message" role="status">CSV · 2 MB per file · Imports add to the current dataset.</p>
+    <section class="cards" aria-label="Summary">
+      <div>Unique IDs<b id="count">—</b></div>
+      <div>Matched<b id="matched">—</b></div>
+      <div>Exceptions<b id="exceptions">—</b></div>
+      <div>Value alerts<b id="alerts">—</b></div>
+    </section>
+    <section class="panel">
+      <div class="bar">
+        <h2>Payment comparison</h2>
+        <div class="tools">
+          <input type="search" aria-label="Search payments" placeholder="Transaction or account" id="search">
+          <select id="filter" aria-label="Filter results">
+            <option value="all">All payments</option>
+            <option value="exceptions">Exceptions</option>
+            <option value="review">Value alerts</option>
+            <option value="MATCHED">Matched</option>
+            <option value="MISMATCH">Mismatch</option>
+            <option value="LEDGER_ONLY">Ledger only</option>
+            <option value="SETTLEMENT_ONLY">Settlement only</option>
+          </select>
+          <button class="outline" id="export" disabled>Export CSV ↓</button>
+        </div>
+      </div>
+      <p>Value alerts apply to either side at or above <strong id="threshold">—</strong>, including matches.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Transaction</th><th>Ledger</th><th>Settlement</th><th>Result</th><th>Alert</th></tr></thead>
+        <tbody id="results"></tbody>
+      </table></div>
+      <div class="bar pager"><span id="range"></span><div class="tools">
+        <button id="previous" class="outline" disabled>Previous</button>
+        <button id="next" class="outline" disabled>Next</button>
+      </div></div>
+    </section>
+    <section class="panel">
+      <div class="bar"><h2>Completed payments</h2>
+        <select id="period" aria-label="Reporting period"><option value="daily">Daily</option><option value="monthly">Monthly</option></select>
+      </div>
+      <p>All completed payments by booking date, regardless of filter. Difference = ledger − settlement.</p>
+      <div class="scroll"><table class="numbers">
+        <thead><tr><th>Period</th><th>Ledger</th><th>Settlement</th><th>Difference</th></tr></thead>
+        <tbody id="totals"></tbody>
+      </table></div>
+    </section>
+  </main>
+</body>
+</html>

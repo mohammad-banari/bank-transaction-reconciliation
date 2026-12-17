@@ -1,0 +1,44 @@
+name: Verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: recon_test
+          MYSQL_USER: test_runner
+          MYSQL_PASSWORD: disposable_test_only
+          MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Build and verify with H2
+        run: mvn -B -ntp clean verify
+      - name: Run integration tests against disposable MySQL
+        run: mvn -B -ntp test
+        env:
+          TEST_DB_URL: jdbc:mysql://127.0.0.1:3306/recon_test
+          TEST_DB_USER: test_runner
+          TEST_DB_PASSWORD: disposable_test_only
